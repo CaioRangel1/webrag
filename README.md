@@ -42,7 +42,7 @@ OPENAI_API_KEY=sk-...
 ## Interface web (recomendado)
 
 ```bash
-streamlit run app.py
+streamlit run src/app.py
 ```
 
 Acesse `http://localhost:8501` no navegador.
@@ -60,22 +60,22 @@ Acesse `http://localhost:8501` no navegador.
 
 ```bash
 # Indexar um site
-python main.py ingest https://example.com
+python src/main.py ingest https://example.com
 
 # Com seguimento de links internos
-python main.py ingest https://example.com --follow --max-pages 20
+python src/main.py ingest https://example.com --follow --max-pages 20
 
 # Fazer uma pergunta
-python main.py ask "Qual o produto principal deste site?"
+python src/main.py ask "Qual o produto principal deste site?"
 
 # Chat interativo
-python main.py chat
+python src/main.py chat
 
 # Listar fontes indexadas
-python main.py sources
+python src/main.py sources
 
 # Limpar o índice
-python main.py clear
+python src/main.py clear
 ```
 
 Comandos disponíveis dentro do `chat`:
@@ -91,13 +91,14 @@ Comandos disponíveis dentro do `chat`:
 
 ```
 rag2/
-├── .env.example    # modelo do arquivo de variáveis de ambiente
+├── .env.example        # modelo do arquivo de variáveis de ambiente
 ├── requirements.txt
-├── app.py          # interface web com Streamlit
-├── scraper.py      # raspagem e extração de texto de páginas web
-├── embedder.py     # chunking de texto e indexação no ChromaDB
-├── rag.py          # pipeline RAG: retrieval + geração via OpenAI
-└── main.py         # interface de linha de comando
+└── src/
+    ├── app.py          # interface web com Streamlit
+    ├── scraper.py      # raspagem e extração de texto de páginas web
+    ├── embedder.py     # chunking de texto e indexação no ChromaDB
+    ├── rag.py          # pipeline RAG: retrieval + geração via OpenAI
+    └── main.py         # interface de linha de comando
 ```
 
 ## Configurações

@@ -2,10 +2,10 @@
 Interface de linha de comando para a RAG de raspagem de sites.
 
 Uso rápido:
-    python main.py ingest https://example.com
-    python main.py ask "O que é este site?"
-    python main.py sources
-    python main.py chat          # modo interativo
+    python src/main.py ingest https://example.com
+    python src/main.py ask "O que é este site?"
+    python src/main.py sources
+    python src/main.py chat          # modo interativo
 """
 
 import sys
@@ -29,7 +29,7 @@ def cmd_ingest(rag: RAG, url: str, follow: bool, max_pages: int) -> None:
 
 def cmd_ask(rag: RAG, question: str) -> None:
     if rag.index_size() == 0:
-        console.print("[yellow]Índice vazio. Rode primeiro: python main.py ingest <url>[/yellow]")
+        console.print("[yellow]Índice vazio. Rode primeiro: python src/main.py ingest <url>[/yellow]")
         return
 
     console.print(f"\n[bold]Pergunta:[/bold] {question}\n")
@@ -101,7 +101,7 @@ def main() -> None:
 
     if command == "ingest":
         if len(args) < 2:
-            console.print("[red]Uso: python main.py ingest <url> [--follow] [--max-pages N][/red]")
+            console.print("[red]Uso: python src/main.py ingest <url> [--follow] [--max-pages N][/red]")
             sys.exit(1)
         url = args[1]
         follow = "--follow" in args
@@ -113,7 +113,7 @@ def main() -> None:
 
     elif command == "ask":
         if len(args) < 2:
-            console.print("[red]Uso: python main.py ask \"sua pergunta\"[/red]")
+            console.print("[red]Uso: python src/main.py ask \"sua pergunta\"[/red]")
             sys.exit(1)
         question = " ".join(args[1:])
         cmd_ask(rag, question)
